@@ -1,0 +1,40 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "default_agent": "plan",
+    "permission": {
+      "*": "ask",
+      "read": "allow",
+      "edit": "allow",
+      "write": "allow",
+      "bash": "allow"
+    },
+    "plugins": ["opencode-plugin-litellm"],
+    "providers": {
+        "debian-inference": {
+            "name": "Debian Inference",
+            "package": "@opencode/ai/providers/openai-compatible",
+            "settings": {
+                "litellm": true,
+                "baseURL": "https://inference.debian.net/v1",
+                "apiKey": "{env:DEBIAN_INFERENCE_KEY}"
+            }
+        },
+        "ollama": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "Ollama (on Paul)",
+            "settings": {
+                "litellm": true,
+                "baseURL": "http://paul:11434/v1"
+            }
+        },
+        "lumen": {
+            "name": "Lumen",
+            "package": "@opencode/ai/providers/openai-compatible",
+            "settings": {
+                "litellm": true,
+                "baseURL": "https://lumen.computes.illinois.edu/v1",
+                "apiKey": "{env:LUMEN_API_KEY}"
+            }
+        }
+    }
+}
